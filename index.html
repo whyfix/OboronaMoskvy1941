@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Москва прифронтовая: Жизнь города в огне 1941–1942 | Цифровой музей КИПФИН</title>
+
+    <!-- Шрифты: благородная антиква для заголовков, чистый гротеск для текста, моноширинный для архивных шифров -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        museum: {
+                            bg: '#0b0c0f',
+                            card: '#14161c',
+                            cardHover: '#1b1e27',
+                            border: '#262934',
+                            text: '#eceae4',
+                            muted: '#a4a199',
+                            gold: '#c8a45d',
+                            goldDim: '#8e723d',
+                            crimson: '#b02a30',
+                            crimsonDark: '#8a1e23'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            background-color: #0b0c0f;
+            color: #eceae4;
+            font-family: 'Inter', system-ui, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Кастомная полоса прокрутки */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0b0c0f; }
+        ::-webkit-scrollbar-thumb { background: #262934; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #c8a45d; }
+
+        /* Анимация прожекторов ПВО на главном экране */
+        .searchlight {
+            position: absolute;
+            bottom: -15%;
+            width: 34vw;
+            max-width: 440px;
+            height: 150%;
+            pointer-events: none;
+            transform-origin: bottom center;
+            filter: blur(18px);
+            opacity: 0.22;
+        }
+        .searchlight-left {
+            left: 6%;
+            background: linear-gradient(to top, rgba(200, 164, 93, 0.55) 0%, rgba(236, 234, 228, 0.12) 55%, transparent 100%);
+            clip-path: polygon(45% 100%, 55% 100%, 100% 0%, 0% 0%);
+            animation: sweepLeft 14s ease-in-out infinite alternate;
+        }
+        .searchlight-right {
+            right: 8%;
+            background: linear-gradient(to top, rgba(236, 234, 228, 0.45) 0%, rgba(200, 164, 93, 0.12) 55%, transparent 100%);
+            clip-path: polygon(45% 100%, 55% 100%, 100% 0%, 0% 0%);
+            animation: sweepRight 17s ease-in-out infinite alternate;
+        }
+        .searchlight-center {
+            left: 38%;
+            width: 26vw;
+            max-width: 320px;
+            background: linear-gradient(to top, rgba(176, 42, 48, 0.35) 0%, rgba(200, 164, 93, 0.08) 55%, transparent 100%);
+            clip-path: polygon(47% 100%, 53% 100%, 100% 0%, 0% 0%);
+            animation: sweepCenter 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes sweepLeft {
+            0% { transform: rotate(-22deg); }
+            100% { transform: rotate(24deg); }
+        }
+        @keyframes sweepRight {
+            0% { transform: rotate(26deg); }
+            100% { transform: rotate(-20deg); }
+        }
+        @keyframes sweepCenter {
+            0% { transform: rotate(-14deg); }
+            100% { transform: rotate(18deg); }
+        }
+
+        /* Активный пункт навигации */
+        .nav-link.active {
+            color: #c8a45d;
+            position: relative;
+        }
+        .nav-link.active::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -6px;
+            height: 2px;
+            background-color: #b02a30;
+            border-radius: 2px;
+        }
+
+        /* Пульсация маркеров на схеме Москвы */
+        @keyframes mapPulse {
+            0% { transform: scale(0.9); opacity: 0.85; }
+            75% { transform: scale(1.9); opacity: 0; }
+            100% { transform: scale(1.9); opacity: 0; }
+        }
+        .marker-pulse {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: mapPulse 2.4s ease-out infinite;
+        }
+
+        /* Индикатор ритма метронома */
+        @keyframes eqBar {
+            0%, 100% { height: 22%; }
+            50% { height: 95%; }
+        }
+        .eq-bar { animation: eqBar 0.8s ease-in-out infinite; }
+        .eq-paused .eq-bar { animation-play-state: paused; height: 22% !important; }
+
+        /* Аккуратная рамка медиа-слота */
+        .media-slot {
+            position: relative;
+            background: linear-gradient(145deg, #12141a 0%, #0d0e12 100%);
+            border: 1px solid #262934;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .media-placeholder {
+            background-image: radial-gradient(rgba(200, 164, 93, 0.08) 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-museum-crimson selection:text-white">
+
+    <!-- Полоса прогресса чтения -->
+    <div class="fixed top-0 left-0 w-full h-1 bg-museum-border/70 z-50">
+        <div id="readingProgress" class="h-full bg-gradient-to-r from-museum-crimson via-red-600 to-museum-gold w-0 transition-all duration-75"></div>
+    </div>
+
+    <!-- 1. ФИКСИРОВАННАЯ ШАПКА -->
+    <header class="sticky top-0 z-40 bg-museum-bg/95 backdrop-blur-md border-b border-museum-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Логотип -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-museum-card border border-museum-gold/70 flex items-center justify-center group-hover:border-museum-gold transition-colors">
+                        <svg class="w-5 h-5 text-museum-gold" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 2L14.8 8.6L22 9.2L16.5 13.9L18.2 21L12 17.3L5.8 21L7.5 13.9L2 9.2L9.2 8.6L12 2Z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif text-lg sm:text-xl font-bold tracking-wide text-museum-text block leading-none">МОСКВА 1941–1942</span>
+                        <span class="font-mono text-[10px] uppercase tracking-widest text-museum-gold">ЦИФРОВОЙ МУЗЕЙ</span>
+                    </div>
+                </a>
+
+                <!-- Навигация (десктоп) -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-museum-muted" aria-label="Основная навигация">
+                    <a href="#chronology" class="nav-link hover:text-museum-gold transition-colors">Хронология</a>
+                    <a href="#map" class="nav-link hover:text-museum-gold transition-colors">Карта</a>
+                    <a href="#halls" class="nav-link hover:text-museum-gold transition-colors">Экспозиция</a>
+                    <a href="#archive" class="nav-link hover:text-museum-gold transition-colors">Архив</a>
+                    <a href="#multimedia" class="nav-link hover:text-museum-gold transition-colors">Мультимедиа</a>
+                    <a href="#quiz" class="nav-link hover:text-museum-gold transition-colors">Квиз</a>
+                    <a href="#sources" class="nav-link hover:text-museum-gold transition-colors">Источники</a>
+                </nav>
+
+                <!-- Кнопка мобильного меню -->
+                <button id="mobileMenuBtn" type="button" class="lg:hidden p-2.5 rounded-xl bg-museum-card border border-museum-border text-museum-text hover:border-museum-gold transition-colors" aria-label="Открыть меню навигации">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Мобильное меню -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-museum-card border-b border-museum-border px-4 py-3 space-y-1">
+            <a href="#chronology" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-museum-text hover:bg-museum-cardHover hover:text-museum-gold">Хронология</a>
+            <a href="#map" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-museum-text hover:bg-museum-cardHover hover:text-museum-gold">Карта города</a>
+            <a href="#halls" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-museum-text hover:bg-museum-cardHover hover:text-museum-gold">Залы экспозиции</a>
+            <a href="#archive" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-museum-text hover:bg-museum-cardHover hover:text-museum-gold">Цифровой архив</a>
+            <a href="#multimedia" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-museum-text hover:bg-museum-cardHover hover:text-museum-gold">Мультимедиа-зал</a>
+            <a href="#quiz" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-museum-text hover:bg-museum-cardHover hover:text-museum-gold">Интерактивный квиз</a>
+            <a href="#sources" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-museum-text hover:bg-museum-cardHover hover:text-museum-gold">Источники и ресурсы</a>
+        </div>
+    </header>
+
+    <!-- 2. ГЛАВНЫЙ ЭКРАН (HERO) -->
+    <section id="hero" class="relative overflow-hidden border-b border-museum-border bg-museum-bg">
+        <!-- Анимированные лучи прожекторов ПВО -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+            <div class="searchlight searchlight-left"></div>
+            <div class="searchlight searchlight-center"></div>
+            <div class="searchlight searchlight-right"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-museum-bg/20 via-museum-bg/50 to-museum-bg"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 pb-14 sm:pb-20">
+            <div class="max-w-4xl">
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-museum-card/90 border border-museum-gold/45 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-museum-crimson animate-pulse"></span>
+                    <span class="font-mono text-[11px] uppercase tracking-widest text-museum-gold">Номинация 4.4.4 • 85-летие контрнаступления под Москвой</span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-museum-text leading-[1.05] tracking-tight mb-6">
+                    Москва прифронтовая: <span class="text-museum-gold">Жизнь города в огне</span> 1941–1942
+                </h1>
+
+                <p class="text-base sm:text-lg text-museum-muted leading-relaxed max-w-2xl mb-9">
+                    Информационно-образовательный портал и цифровой архив о трудовом и гражданском подвиге москвичей. Как столица превратилась в неприступную крепость, укрывалась в метро, выпускала вооружение, спасала раненых и сохраняла жизнь под гул сирен воздушной тревоги.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="#halls" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-museum-crimson hover:bg-museum-crimsonDark text-white font-semibold text-sm transition-all shadow-lg shadow-museum-crimson/25">
+                        <span>Войти в экспозицию</span>
+                        <span aria-hidden="true">→</span>
+                    </a>
+                    <a href="#map" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-museum-card hover:bg-museum-cardHover border border-museum-gold/50 text-museum-text font-medium text-sm transition-all">
+                        <span>Открыть карту города</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4 счётчика статистики (реальные значения в HTML + гарантированная анимация) -->
+        <div class="relative z-10 border-t border-museum-border bg-museum-card/85 backdrop-blur-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                    <div class="border-l-2 border-museum-crimson pl-4">
+                        <div class="font-serif text-3xl sm:text-5xl font-bold text-museum-gold stat-counter" data-target="22" data-suffix="">22</div>
+                        <div class="text-xs sm:text-sm text-museum-muted mt-1">станции метро-убежища</div>
+                    </div>
+                    <div class="border-l-2 border-museum-gold pl-4">
+                        <div class="font-serif text-3xl sm:text-5xl font-bold text-museum-gold stat-counter" data-target="498" data-suffix="">498</div>
+                        <div class="text-xs sm:text-sm text-museum-muted mt-1">эвакуированных предприятий</div>
+                    </div>
+                    <div class="border-l-2 border-museum-crimson pl-4">
+                        <div class="font-serif text-3xl sm:text-5xl font-bold text-museum-gold stat-counter" data-target="120" data-suffix="+">120+</div>
+                        <div class="text-xs sm:text-sm text-museum-muted mt-1">госпиталей в столице</div>
+                    </div>
+                    <div class="border-l-2 border-museum-gold pl-4">
+                        <div class="font-serif text-3xl sm:text-5xl font-bold text-museum-gold stat-counter" data-target="2000000" data-suffix="+">2 000 000+</div>
+                        <div class="text-xs sm:text-sm text-museum-muted mt-1">эвакуированных жителей</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ИНТЕРАКТИВНАЯ ХРОНОЛОГИЯ -->
+    <section id="chronology" class="py-16 sm:py-24 border-b border-museum-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="font-mono text-xs uppercase tracking-widest text-museum-gold">Раздел I • Лента времени</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-museum-text mt-2">Хронология жизни прифронтовой Москвы</h2>
+                <p class="text-museum-muted mt-2 max-w-2xl">Шесть ключевых этапов обороны и повседневного подвига столицы с июня 1941 по январь 1942 года. Нажмите «Подробнее», чтобы раскрыть историческую справку.</p>
+            </div>
+
+            <div id="timelineContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- 4. ИНТЕРАКТИВНАЯ КЛИКАБЕЛЬНАЯ SVG-КАРТА МОСКВЫ -->
+    <section id="map" class="py-16 sm:py-24 border-b border-museum-border bg-[#090a0d]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-widest text-museum-gold">Раздел II • Интерактивная схема</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-museum-text mt-2">Карта прифронтовой столицы</h2>
+                    <p class="text-museum-muted mt-2 max-w-2xl">Выберите любой из шести стратегических объектов тыла и обороны на схеме Москвы, чтобы изучить архивную справку и фотоматериал.</p>
+                </div>
+                <div class="font-mono text-xs text-museum-gold bg-museum-card px-4 py-2 rounded-xl border border-museum-border">
+                    6 интерактивных точек на карте
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Минималистичная схема столицы -->
+                <div class="lg:col-span-7 bg-museum-card border border-museum-border rounded-2xl p-4 sm:p-6">
+                    <svg id="moscowMapSvg" viewBox="0 0 600 460" class="w-full h-auto rounded-xl bg-[#0f1117] border border-museum-border" role="img" aria-label="Интерактивная схема прифронтовой Москвы 1941 года">
+                        <defs>
+                            <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1b1f2a" stroke-width="1"/>
+                            </pattern>
+                        </defs>
+                        <rect width="600" height="460" fill="url(#gridPattern)"/>
+
+                        <!-- Москва-река -->
+                        <path d="M 24,112 C 110,136 142,248 212,262 C 264,272 288,238 342,248 C 398,258 416,324 474,344 C 520,358 558,340 586,386"
+                              fill="none" stroke="#1e3a5f" stroke-width="18" stroke-linecap="round" opacity="0.7"/>
+                        <path d="M 24,112 C 110,136 142,248 212,262 C 264,272 288,238 342,248 C 398,258 416,324 474,344 C 520,358 558,340 586,386"
+                              fill="none" stroke="#3b6ea5" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+                        <text x="86" y="192" fill="#5e8ec4" font-size="10" font-family="JetBrains Mono" transform="rotate(34 86 192)">МОСКВА-РЕКА</text>
+
+                        <!-- Садовое кольцо -->
+                        <ellipse cx="300" cy="230" rx="152" ry="118" fill="none" stroke="#c8a45d" stroke-width="1.8" stroke-dasharray="6 4" opacity="0.55"/>
+                        <text x="300" y="102" text-anchor="middle" fill="#c8a45d" font-size="10" font-family="JetBrains Mono" opacity="0.85">САДОВОЕ КОЛЬЦО</text>
+
+                        <!-- Бульварное кольцо -->
+                        <path d="M 224,244 A 78,72 0 1,1 376,244" fill="none" stroke="#c8a45d" stroke-width="1.4" opacity="0.45"/>
+
+                        <!-- Основные вылетные магистрали -->
+                        <line x1="300" y1="230" x2="96" y2="66" stroke="#2d3242" stroke-width="2"/>
+                        <line x1="300" y1="230" x2="508" y2="86" stroke="#2d3242" stroke-width="2"/>
+                        <line x1="300" y1="230" x2="520" y2="305" stroke="#2d3242" stroke-width="2"/>
+                        <line x1="300" y1="230" x2="435" y2="410" stroke="#2d3242" stroke-width="2"/>
+                        <line x1="300" y1="230" x2="108" y2="380" stroke="#2d3242" stroke-width="2"/>
+
+                        <!-- 6 кликабельных маркеров -->
+                        <!-- 1. Метро Маяковская -->
+                        <g class="map-marker cursor-pointer" data-id="mayakovskaya" transform="translate(256, 134)">
+                            <circle r="17" fill="#b02a30" opacity="0.35" class="marker-pulse"/>
+                            <circle r="12" fill="#b02a30" stroke="#eceae4" stroke-width="2" class="marker-core"/>
+                            <text y="4" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold" font-family="JetBrains Mono">1</text>
+                            <text y="-18" text-anchor="middle" fill="#eceae4" font-size="11.5" font-weight="600">М. «Маяковская»</text>
+                        </g>
+
+                        <!-- 2. Завод ЗИС -->
+                        <g class="map-marker cursor-pointer" data-id="zis" transform="translate(382, 368)">
+                            <circle r="17" fill="#b02a30" opacity="0.35" class="marker-pulse"/>
+                            <circle r="11" fill="#14161c" stroke="#c8a45d" stroke-width="2" class="marker-core"/>
+                            <text y="4" text-anchor="middle" fill="#c8a45d" font-size="11" font-weight="bold" font-family="JetBrains Mono">2</text>
+                            <text y="26" text-anchor="middle" fill="#eceae4" font-size="11.5" font-weight="600">Завод ЗИС</text>
+                        </g>
+
+                        <!-- 3. Московский Кремль -->
+                        <g class="map-marker cursor-pointer" data-id="kremlin" transform="translate(300, 224)">
+                            <circle r="17" fill="#b02a30" opacity="0.35" class="marker-pulse"/>
+                            <circle r="11" fill="#14161c" stroke="#c8a45d" stroke-width="2" class="marker-core"/>
+                            <text y="4" text-anchor="middle" fill="#c8a45d" font-size="11" font-weight="bold" font-family="JetBrains Mono">3</text>
+                            <text y="27" text-anchor="middle" fill="#eceae4" font-size="11.5" font-weight="600">Кремль</text>
+                        </g>
+
+                        <!-- 4. Завод Компрессор -->
+                        <g class="map-marker cursor-pointer" data-id="kompressor" transform="translate(508, 266)">
+                            <circle r="17" fill="#b02a30" opacity="0.35" class="marker-pulse"/>
+                            <circle r="11" fill="#14161c" stroke="#c8a45d" stroke-width="2" class="marker-core"/>
+                            <text y="4" text-anchor="middle" fill="#c8a45d" font-size="11" font-weight="bold" font-family="JetBrains Mono">4</text>
+                            <text y="26" text-anchor="middle" fill="#eceae4" font-size="11.5" font-weight="600">Завод «Компрессор»</text>
+                        </g>
+
+                        <!-- 5. Боткинская больница / эвакогоспиталь -->
+                        <g class="map-marker cursor-pointer" data-id="botkin" transform="translate(154, 108)">
+                            <circle r="17" fill="#b02a30" opacity="0.35" class="marker-pulse"/>
+                            <circle r="11" fill="#14161c" stroke="#c8a45d" stroke-width="2" class="marker-core"/>
+                            <text y="4" text-anchor="middle" fill="#c8a45d" font-size="11" font-weight="bold" font-family="JetBrains Mono">5</text>
+                            <text y="-18" text-anchor="middle" fill="#eceae4" font-size="11.5" font-weight="600">Боткинская б-ца</text>
+                        </g>
+
+                        <!-- 6. Казанский вокзал -->
+                        <g class="map-marker cursor-pointer" data-id="kazansky" transform="translate(454, 152)">
+                            <circle r="17" fill="#b02a30" opacity="0.35" class="marker-pulse"/>
+                            <circle r="11" fill="#14161c" stroke="#c8a45d" stroke-width="2" class="marker-core"/>
+                            <text y="4" text-anchor="middle" fill="#c8a45d" font-size="11" font-weight="bold" font-family="JetBrains Mono">6</text>
+                            <text y="-18" text-anchor="middle" fill="#eceae4" font-size="11.5" font-weight="600">Казанский вокзал</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Правая карточка выбранного объекта -->
+                <div class="lg:col-span-5 bg-museum-card border border-museum-border rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+                    <div id="mapDetailPanel"></div>
+                    <div class="mt-5 pt-4 border-t border-museum-border">
+                        <div class="font-mono text-[11px] uppercase tracking-wider text-museum-muted mb-2.5">Быстрый переход к объекту:</div>
+                        <div id="mapQuickBtns" class="flex flex-wrap gap-2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. ТЕМАТИЧЕСКИЕ ЗАЛЫ ЭКСПОЗИЦИИ (4 ВКЛАДКИ) -->
+    <section id="halls" class="py-16 sm:py-24 border-b border-museum-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="font-mono text-xs uppercase tracking-widest text-museum-gold">Раздел III • Тематическая экспозиция</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-museum-text mt-2">Четыре зала цифрового музея</h2>
+                <p class="text-museum-muted mt-2 max-w-2xl">Переключайтесь между залами, чтобы изучить ключевые стороны жизни прифронтовой столицы. После добавления фотографий в папку <code class="font-mono text-museum-gold text-xs bg-museum-card px-1.5 py-0.5 rounded">media/</code> экспонаты автоматически отобразятся в рамках с возможностью увеличения.</p>
+            </div>
+
+            <!-- Вкладки 4 залов -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8" role="tablist">
+                <button type="button" role="tab" class="hall-tab text-left p-4 rounded-xl border transition-all bg-museum-crimson/15 border-museum-crimson text-museum-text" data-tab="metro">
+                    <span class="font-mono text-[11px] text-museum-gold block mb-1">ЗАЛ I</span>
+                    <span class="font-serif text-xl font-bold block leading-tight">Метрополитен — подземный город</span>
+                </button>
+                <button type="button" role="tab" class="hall-tab text-left p-4 rounded-xl border transition-all bg-museum-card border-museum-border text-museum-muted hover:border-museum-gold/60" data-tab="factories">
+                    <span class="font-mono text-[11px] text-museum-gold/80 block mb-1">ЗАЛ II</span>
+                    <span class="font-serif text-xl font-bold block leading-tight">Промышленность и «Всё для фронта»</span>
+                </button>
+                <button type="button" role="tab" class="hall-tab text-left p-4 rounded-xl border transition-all bg-museum-card border-museum-border text-museum-muted hover:border-museum-gold/60" data-tab="hospitals">
+                    <span class="font-mono text-[11px] text-museum-gold/80 block mb-1">ЗАЛ III</span>
+                    <span class="font-serif text-xl font-bold block leading-tight">Эвакуация и госпитали</span>
+                </button>
+                <button type="button" role="tab" class="hall-tab text-left p-4 rounded-xl border transition-all bg-museum-card border-museum-border text-museum-muted hover:border-museum-gold/60" data-tab="everyday">
+                    <span class="font-mono text-[11px] text-museum-gold/80 block mb-1">ЗАЛ IV</span>
+                    <span class="font-serif text-xl font-bold block leading-tight">Быт, карточки и маскировка</span>
+                </button>
+            </div>
+
+            <!-- Контент активного зала -->
+            <div id="hallContent" class="bg-museum-card border border-museum-border rounded-2xl p-5 sm:p-8"></div>
+        </div>
+    </section>
+
+    <!-- 6. ЦИФРОВОЙ АРХИВ ДОКУМЕНТОВ 1941–1942 гг. -->
+    <section id="archive" class="py-16 sm:py-24 border-b border-museum-border bg-[#090a0d]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="font-mono text-xs uppercase tracking-widest text-museum-gold">Раздел IV • Цифровой архив</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-museum-text mt-2">Документы и периодика 1941–1942 гг.</h2>
+                <p class="text-museum-muted mt-2 max-w-2xl">Подлинные постановления, газетные полосы, хлебные карточки и воспоминания очевидцев. Нажмите на карточку, чтобы открыть полный текст документа и ссылку на архивный портал.</p>
+            </div>
+
+            <div id="archiveGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- 7. МУЛЬТИМЕДИА-ЗАЛ -->
+    <section id="multimedia" class="py-16 sm:py-24 border-b border-museum-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="font-mono text-xs uppercase tracking-widest text-museum-gold">Раздел V • Звуки и хроника эпохи</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-museum-text mt-2">Мультимедиа-зал</h2>
+                <p class="text-museum-muted mt-2 max-w-2xl">Автономный звуковой экспонат метронома воздушной тревоги, сводка Совинформбюро, документальная кинохроника 1942 года, песни обороны столицы и плеер для презентации.</p>
+            </div>
+
+            <!-- 7.1 Автономный метроном воздушной тревоги (Web Audio API) -->
+            <div class="bg-museum-card border border-museum-gold/45 rounded-2xl p-6 sm:p-8 mb-8">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div>
+                        <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-museum-gold mb-2">
+                            <span class="w-2 h-2 rounded-full bg-museum-crimson"></span>
+                            <span>Интерактивный звуковой экспонат • Web Audio API</span>
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-museum-text">Метроном воздушной тревоги</h3>
+                        <p class="text-sm text-museum-muted mt-1.5 max-w-2xl leading-relaxed">
+                            Когда радиопередачи прерывались, в уличных репродукторах звучал метроном. Спокойный ритм (50 ударов/мин) означал, что небо чистое; учащённый стук (150 ударов/мин) предупреждал о воздушной тревоге.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+                        <!-- Выбор ритма -->
+                        <div class="flex rounded-xl bg-museum-bg p-1 border border-museum-border">
+                            <button id="modeSlowBtn" type="button" onclick="setMetronomeMode('slow')" class="px-3.5 py-2 rounded-lg text-xs font-mono transition-all bg-museum-card text-museum-gold border border-museum-gold/40">
+                                Спокойно (50)
+                            </button>
+                            <button id="modeFastBtn" type="button" onclick="setMetronomeMode('fast')" class="px-3.5 py-2 rounded-lg text-xs font-mono transition-all text-museum-muted hover:text-museum-text">
+                                Тревога (150)
+                            </button>
+                        </div>
+
+                        <!-- Кнопка Включить / Остановить + Эквалайзер -->
+                        <div class="flex items-center gap-3">
+                            <button id="metroToggleBtn" type="button" onclick="toggleMetronome()" class="px-5 py-2.5 rounded-xl bg-museum-crimson hover:bg-museum-crimsonDark text-white text-xs font-mono font-semibold transition-all">
+                                ▶ Включить
+                            </button>
+                            <div id="eqVisualizer" class="eq-paused flex items-end gap-1 h-9 px-3 bg-museum-bg rounded-xl border border-museum-border" aria-hidden="true">
+                                <span class="eq-bar w-1.5 bg-museum-gold rounded-full" style="animation-delay:0.05s"></span>
+                                <span class="eq-bar w-1.5 bg-museum-crimson rounded-full" style="animation-delay:0.25s"></span>
+                                <span class="eq-bar w-1.5 bg-museum-gold rounded-full" style="animation-delay:0.15s"></span>
+                                <span class="eq-bar w-1.5 bg-museum-crimson rounded-full" style="animation-delay:0.35s"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7.2 Аудио (Левитан) + Видео (Кинохроника 1942) -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <!-- Сводка Совинформбюро -->
+                <article class="bg-museum-card border border-museum-border rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <span class="font-mono text-xs uppercase text-museum-crimson">Аудиоархив • 12 декабря 1941 г.</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-museum-text mt-1">Сводка Совинформбюро (голос Ю. Левитана)</h3>
+                        <p class="text-sm text-museum-muted mt-2 leading-relaxed">
+                            Историческое сообщение «В последний час. Провал немецкого плана окружения и взятия Москвы», прозвучавшее на всю страну после начала советского контрнаступления.
+                        </p>
+
+                        <div class="mt-4 p-4 rounded-xl bg-museum-bg border border-museum-border">
+                            <audio controls preload="metadata" src="media/levitan-dec1941.mp3" class="w-full h-10"></audio>
+                        </div>
+
+                        <blockquote class="mt-4 p-4 rounded-xl bg-museum-bg/60 border-l-2 border-museum-gold text-xs sm:text-sm text-museum-text/90 italic leading-relaxed">
+                            «6 декабря 1941 года войска нашего Западного фронта, измотав противника в предшествующих боях, перешли в контрнаступление против его ударных фланговых группировок. В результате начатого наступления обе эти группировки разбиты и поспешно отходят, бросая технику, вооружение и неся огромные потери...»
+                        </blockquote>
+                    </div>
+                </article>
+
+                <!-- Видеохроника 1942 -->
+                <article class="bg-museum-card border border-museum-border rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <span class="font-mono text-xs uppercase text-museum-gold">Кинохроника • Премия «Оскар» 1943 г.</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-museum-text mt-1">«Разгром немецких войск под Москвой» (1942)</h3>
+                        <p class="text-sm text-museum-muted mt-2 leading-relaxed">
+                            Документальный фильм Л. Варламова и И. Копалина. Фронтовые кинооператоры сняли работу московских цехов, строительство оборонительных рубежей, парад 7 ноября и освобождение Подмосковья.
+                        </p>
+
+                        <div class="mt-4 rounded-xl overflow-hidden bg-museum-bg border border-museum-border">
+                            <div class="w-full aspect-video bg-black">
+                                <iframe src="https://rutube.ru/play/embed/1c2bfb032c21d7775d29e02a2d9cc912" title="Разгром немецких войск под Москвой (1942)" class="w-full h-full" frameborder="0" allow="clipboard-write; autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+                            </div>
+                            <div class="px-3.5 py-2 border-t border-museum-border flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-museum-muted">
+                                <span>Видео: Rutube</span>
+                                <a href="https://rutube.ru/video/1c2bfb032c21d7775d29e02a2d9cc912/" target="_blank" rel="noopener noreferrer" class="text-museum-gold hover:underline">Открыть на Rutube ↗</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-museum-border flex items-center justify-between text-xs font-mono text-museum-muted">
+                        <span>Центральная студия кинохроники (ЦСДФ)</span>
+                    </div>
+                </article>
+            </div>
+
+            <!-- 7.3 Песни обороны Москвы -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-12 bg-museum-card border border-museum-border rounded-2xl p-6">
+                    <span class="font-mono text-xs uppercase text-museum-gold">Музыкальное наследие • 1941</span>
+                    <h3 class="font-serif text-2xl font-bold text-museum-text mt-1 mb-4">Песни обороны Москвы</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl bg-museum-bg border border-museum-border">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="font-semibold text-sm text-museum-gold">«Марш защитников Москвы»</span>
+                                <span class="font-mono text-[10px] text-museum-muted">Б. Мокроусов, А. Сурков</span>
+                            </div>
+                            <p class="text-xs text-museum-muted italic mb-2.5">«В атаку стальными рядами мы поступью твёрдой идём. Родная столица за нами, рубеж наш назначен вождём!»</p>
+                            <audio controls preload="metadata" src="media/march-moscow.mp3" class="w-full h-9"></audio>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-museum-bg border border-museum-border">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="font-semibold text-sm text-museum-gold">«Моя Москва»</span>
+                                <span class="font-mono text-[10px] text-museum-muted">И. Дунаевский, М. Лисянский</span>
+                            </div>
+                            <p class="text-xs text-museum-muted italic mb-2.5">«И врагу никогда не добиться, чтоб склонилась твоя голова, дорогая моя столица, золотая моя Москва!»</p>
+                            <audio controls preload="metadata" src="media/moya-moskva.mp3" class="w-full h-9"></audio>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. ИНТЕРАКТИВНЫЙ КВИЗ (5 ВОПРОСОВ) -->
+    <section id="quiz" class="py-16 sm:py-24 border-b border-museum-border bg-[#090a0d]">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="font-mono text-xs uppercase tracking-widest text-museum-gold">Раздел VI • Проверка знаний</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-museum-text mt-2">Интерактивный квиз: Москва 1941</h2>
+                <p class="text-museum-muted mt-2">Ответьте на 5 вопросов по материалам экспозиции, чтобы проверить свои знания о жизни прифронтовой столицы.</p>
+            </div>
+            <div id="quizContainer" class="bg-museum-card border border-museum-border rounded-2xl p-6 sm:p-8 shadow-xl"></div>
+        </div>
+    </section>
+
+    <!-- 9. ИСТОЧНИКИ И АРХИВНЫЕ РЕСУРСЫ (9 КЛИКАБЕЛЬНЫХ ССЫЛОК) -->
+    <section id="sources" class="py-16 sm:py-24 border-b border-museum-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="font-mono text-xs uppercase tracking-widest text-museum-gold">Раздел VII • Библиография и цифровые фонды</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-museum-text mt-2">Источники и архивные ресурсы</h2>
+                <p class="text-museum-muted mt-2 max-w-2xl">Все указанные ниже государственные архивы, музеи и исторические порталы открываются в новой вкладке и использованы при подготовке материалов экспозиции.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <a href="https://mos-archive.ru/" target="_blank" rel="noopener noreferrer" class="group block bg-museum-card hover:bg-museum-cardHover border border-museum-border hover:border-museum-gold/70 rounded-2xl p-5 transition-all">
+                    <div class="flex items-start justify-between gap-3">
+                        <span class="font-mono text-[11px] uppercase text-museum-gold">Виртуальный музей</span>
+                        <span class="text-museum-gold group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true">↗</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-museum-text mt-1.5 group-hover:text-museum-gold transition-colors">Главархив Москвы — «Москва — с заботой об истории»</h3>
+                    <p class="text-xs text-museum-muted mt-2 leading-relaxed">Оцифрованные документы, семейные письма, фотографии и воспоминания москвичей военных лет.</p>
+                    <div class="font-mono text-[11px] text-museum-gold/80 mt-3 truncate">mos-archive.ru</div>
+                </a>
+
+                <a href="https://cgamos.ru/" target="_blank" rel="noopener noreferrer" class="group block bg-museum-card hover:bg-museum-cardHover border border-museum-border hover:border-museum-gold/70 rounded-2xl p-5 transition-all">
+                    <div class="flex items-start justify-between gap-3">
+                        <span class="font-mono text-[11px] uppercase text-museum-gold">Государственный архив</span>
+                        <span class="text-museum-gold group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true">↗</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-museum-text mt-1.5 group-hover:text-museum-gold transition-colors">Центральный государственный архив города Москвы</h3>
+                    <p class="text-xs text-museum-muted mt-2 leading-relaxed">Фонды Моссовета, МПВО, материалы об эвакуации предприятий, работе метрополитена и госпиталей.</p>
+                    <div class="font-mono text-[11px] text-museum-gold/80 mt-3 truncate">cgamos.ru</div>
+                </a>
+
+                <a href="https://victory.rusarchives.ru/" target="_blank" rel="noopener noreferrer" class="group block bg-museum-card hover:bg-museum-cardHover border border-museum-border hover:border-museum-gold/70 rounded-2xl p-5 transition-all">
+                    <div class="flex items-start justify-between gap-3">
+                        <span class="font-mono text-[11px] uppercase text-museum-gold">Фотодокументы Росархива</span>
+                        <span class="text-museum-gold group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true">↗</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-museum-text mt-1.5 group-hover:text-museum-gold transition-colors">Росархив — портал «Победа. 1941–1945»</h3>
+                    <p class="text-xs text-museum-muted mt-2 leading-relaxed">Федеральная база подлинных фотодокументов, постановлений ГКО и официальных снимков обороны Москвы.</p>
+                    <div class="font-mono text-[11px] text-museum-gold/80 mt-3 truncate">victory.rusarchives.ru</div>
+                </a>
+
+                <a href="https://pamyat-naroda.ru/" target="_blank" rel="noopener noreferrer" class="group block bg-museum-card hover:bg-museum-cardHover border border-museum-border hover:border-museum-gold/70 rounded-2xl p-5 transition-all">
+                    <div class="flex items-start justify-between gap-3">
+                        <span class="font-mono text-[11px] uppercase text-museum-gold">Минобороны РФ</span>
+                        <span class="text-museum-gold group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true">↗</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-museum-text mt-1.5 group-hover:text-museum-gold transition-colors">Портал «Память народа»</h3>
+                    <p class="text-xs text-museum-muted mt-2 leading-relaxed">Оперативные сводки, карты боевых действий, журналы обороны и наградные документы участников битвы.</p>
+                    <div class="font-mono text-[11px] text-museum-gold/80 mt-3 truncate">pamyat-naroda.ru</div>
+                </a>
+
+                <a href="https://victorymuseum.ru/" target="_blank" rel="noopener noreferrer" class="group block bg-museum-card hover:bg-museum-cardHover border border-museum-border hover:border-museum-gold/70 rounded-2xl p-5 transition-all">
+                    <div class="flex items-start justify-between gap-3">
+                        <span class="font-mono text-[11px] uppercase text-museum-gold">Федеральный музей</span>
+                        <span class="text-museum-gold group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true">↗</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-museum-text mt-1.5 group-hover:text-museum-gold transition-colors">Музей Победы на Поклонной горе</h3>
+                    <p class="text-xs text-museum-muted mt-2 leading-relaxed">Исторические справки, экспозиция «Подвиг народа» и виртуальные туры, посвящённые тылу и госпиталям.</p>
+                    <div class="font-mono text-[11px] text-museum-gold/80 mt-3 truncate">victorymuseum.ru</div>
+                </a>
+
+                <a href="https://waralbum.ru/" target="_blank" rel="noopener noreferrer" class="group block bg-museum-card hover:bg-museum-cardHover border border-museum-border hover:border-museum-gold/70 rounded-2xl p-5 transition-all">
+                    <div class="flex items-start justify-between gap-3">
+                        <span class="font-mono text-[11px] uppercase text-museum-gold">Фотоархив ВОВ</span>
+                        <span class="text-museum-gold group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true">↗</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-museum-text mt-1.5 group-hover:text-museum-gold transition-colors">Военный альбом — архив фотографий ВОВ</h3>
+                    <p class="text-xs text-museum-muted mt-2 leading-relaxed">Систематизированная коллекция исторических снимков с датами, авторами и точными подписями.</p>
+                    <div class="font-mono text-[11px] text-museum-gold/80 mt-3 truncate">waralbum.ru</div>
+                </a>
+
+                <a href="https://pastvu.com/" target="_blank" rel="noopener noreferrer" class="group block bg-museum-card hover:bg-museum-cardHover border border-museum-border hover:border-museum-gold/70 rounded-2xl p-5 transition-all">
+                    <div class="flex items-start justify-between gap-3">
+                        <span class="font-mono text-[11px] uppercase text-museum-gold">Карта ретрофото</span>
+                        <span class="text-museum-gold group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true">↗</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-museum-text mt-1.5 group-hover:text-museum-gold transition-colors">PastVu — исторические фотографии Москвы 1941–1942 гг.</h3>
+                    <p class="text-xs text-museum-muted mt-2 leading-relaxed">Привязанные к карте Москвы снимки баррикад, аэростатов, маскировки Кремля и улиц 1941 года.</p>
+                    <div class="font-mono text-[11px] text-museum-gold/80 mt-3 truncate">pastvu.com</div>
+                </a>
+
+                <a href="https://rusneb.ru/" target="_blank" rel="noopener noreferrer" class="group block bg-museum-card hover:bg-museum-cardHover border border-museum-border hover:border-museum-gold/70 rounded-2xl p-5 transition-all">
+                    <div class="flex items-start justify-between gap-3">
+                        <span class="font-mono text-[11px] uppercase text-museum-gold">Периодика 1941–1942</span>
+                        <span class="text-museum-gold group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true">↗</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-museum-text mt-1.5 group-hover:text-museum-gold transition-colors">Национальная электронная библиотека (НЭБ)</h3>
+                    <p class="text-xs text-museum-muted mt-2 leading-relaxed">Оцифрованные подшивки газет «Вечерняя Москва», «Правда» и «Известия» за осень–зиму 1941 года.</p>
+                    <div class="font-mono text-[11px] text-museum-gold/80 mt-3 truncate">rusneb.ru</div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. ФУТЕР -->
+    <footer class="py-12 bg-[#08090c]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-8 border-b border-museum-border items-center">
+                <div class="lg:col-span-7">
+                    <div class="font-mono text-xs uppercase tracking-widest text-museum-gold mb-2">Конкурсная работа • 2026</div>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-museum-text">
+                        Конкурс творческих работ «Страницы народного подвига. Битва за Москву»
+                    </h3>
+                    <p class="text-sm text-museum-muted mt-2">
+                        Колледж информатики и программирования ФГБОУ ВО «Финансовый университет при Правительстве Российской Федерации» (КИПФИН)
+                    </p>
+                </div>
+
+                <div class="lg:col-span-5 bg-museum-card border border-museum-gold/40 rounded-2xl p-5 space-y-2.5 text-sm">
+                    <div class="flex justify-between gap-4">
+                        <span class="text-museum-muted">Тематика (п. 4.4.4):</span>
+                        <span class="text-museum-text font-medium text-right">Жизнь Москвы в период битвы</span>
+                    </div>
+                    <div class="flex justify-between gap-4">
+                        <span class="text-museum-muted">Авторы проекта:</span>
+                        <span class="text-museum-gold font-semibold text-right">Ермаков Вадим Павлович,<br>Моторина Ангелина Алексеевна,<br>Шраменко Ульяна Игоревна</span>
+                    </div>
+                    <div class="flex justify-between gap-4">
+                        <span class="text-museum-muted">Учебная группа:</span>
+                        <span class="font-mono text-museum-text font-semibold">1РУПО-726</span>
+                    </div>
+                    <div class="flex justify-between gap-4">
+                        <span class="text-museum-muted">Руководитель проекта:</span>
+                        <span class="text-museum-text font-medium text-right">Парфенова Анна Васильевна</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-museum-muted">
+                <span>© 2026 • КИПФИН Финансового университета • Цифровой музей «Москва прифронтовая»</span>
+                <a href="#hero" class="text-museum-gold hover:underline">↑ Наверх</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО LIGHTBOX (УВЕЛИЧЕНИЕ ФОТО ЭКСПОНАТА) -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-sm" role="dialog" aria-modal="true">
+        <div class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl bg-museum-card border border-museum-gold/60 p-5 sm:p-7 shadow-2xl">
+            <button type="button" onclick="closeLightbox()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-museum-bg border border-museum-border text-museum-text hover:text-museum-gold flex items-center justify-center text-lg" aria-label="Закрыть окно">✕</button>
+            <div id="lightboxBody"></div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО АРХИВНОГО ДОКУМЕНТА -->
+    <div id="archiveModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-sm" role="dialog" aria-modal="true">
+        <div class="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-2xl bg-museum-card border border-museum-gold/60 p-5 sm:p-8 shadow-2xl">
+            <button type="button" onclick="closeArchiveModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-museum-bg border border-museum-border text-museum-text hover:text-museum-gold flex items-center justify-center text-lg" aria-label="Закрыть документ">✕</button>
+            <div id="archiveModalBody"></div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        (function () {
+            'use strict';
+
+            // =========================================================================
+            // 1. ХЕЛПЕР АДАПТИВНОГО МЕДИА-СЛОТА (IMG + ЭЛЕГАНТНАЯ МУЗЕЙНАЯ ЗАГЛУШКА)
+            // =========================================================================
+            function createPhotoSlot(options) {
+                const imgId = 'img_' + options.id;
+                const phId = 'ph_' + options.id;
+                const zoomId = 'zoom_' + options.id;
+                const heightClass = options.heightClass || 'h-56 sm:h-64';
+
+                return (
+                    '<div class="media-slot ' + heightClass + ' w-full flex items-center justify-center">' +
+                        '<img id="' + imgId + '" src="' + options.src + '" alt="' + options.alt + '" ' +
+                            'class="w-full h-full object-cover hidden" ' +
+                            'onload="window.handleMediaLoaded(\'' + imgId + '\', \'' + phId + '\', \'' + zoomId + '\')" ' +
+                            'onerror="window.handleMediaError(\'' + imgId + '\', \'' + phId + '\', \'' + zoomId + '\')">' +
+                        '<div id="' + phId + '" class="media-placeholder w-full h-full p-5 flex flex-col items-center justify-center text-center">' +
+                            '<div class="w-11 h-11 rounded-xl bg-museum-card border border-museum-gold/40 flex items-center justify-center text-museum-gold mb-3">' +
+                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+                                    '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>' +
+                                '</svg>' +
+                            '</div>' +
+                            '<div class="font-mono text-xs text-museum-gold px-2.5 py-1 rounded bg-museum-bg border border-museum-border mb-2">' + options.src + '</div>' +
+                            '<div class="text-xs text-museum-muted max-w-xs leading-relaxed">' + options.hint + '</div>' +
+                        '</div>' +
+                        (options.enableZoom
+                            ? '<button id="' + zoomId + '" type="button" onclick="window.openLightboxById(\'' + options.id + '\')" class="hidden absolute top-3 right-3 px-3 py-1.5 rounded-lg bg-museum-bg/90 hover:bg-museum-crimson border border-museum-gold/60 hover:border-museum-crimson text-xs font-mono text-museum-gold hover:text-white transition-all shadow-lg">Увеличить ⤢</button>'
+                            : '') +
+                    '</div>'
+                );
+            }
+
+            window.handleMediaLoaded = function (imgId, phId, zoomId) {
+                const img = document.getElementById(imgId);
+                const ph = document.getElementById(phId);
+                const zoom = document.getElementById(zoomId);
+                if (img) img.classList.remove('hidden');
+                if (ph) ph.classList.add('hidden');
+                if (zoom) zoom.classList.remove('hidden');
+            };
+
+            window.handleMediaError = function (imgId, phId, zoomId) {
+                const img = document.getElementById(imgId);
+                const ph = document.getElementById(phId);
+                const zoom = document.getElementById(zoomId);
+                if (img) img.classList.add('hidden');
+                if (ph) ph.classList.remove('hidden');
+                if (zoom) zoom.classList.add('hidden');
+            };
+
+            // =========================================================================
+            // 2. АНИМАЦИЯ СЧЁТЧИКОВ (НИКОГДА НЕ ЗАВИСАЮТ НА 0)
+            // =========================================================================
+            function animateStats() {
+                const nodes = document.querySelectorAll('.stat-counter');
+                nodes.forEach(function (el) {
+                    const target = parseInt(el.getAttribute('data-target'), 10);
+                    const suffix = el.getAttribute('data-suffix') || '';
+                    if (isNaN(target)) return;
+
+                    const duration = 1100;
+                    const start = performance.now();
+
+                    function frame(now) {
+                        const t = Math.min((now - start) / duration, 1);
+                        const eased = 1 - Math.pow(1 - t, 3);
+                        const val = Math.max(1, Math.floor(eased * target));
+                        el.textContent = val.toLocaleString('ru-RU') + suffix;
+                        if (t < 1) {
+                            requestAnimationFrame(frame);
+                        } else {
+                            el.textContent = target.toLocaleString('ru-RU') + suffix;
+                        }
+                    }
+                    requestAnimationFrame(frame);
+                });
+            }
+
+            // =========================================================================
+            // 3. ХРОНОЛОГИЯ (6 ВЕХ)
+            // =========================================================================
+            const CHRONOLOGY = [
+                {
+                    date: 'Июнь–Июль 1941',
+                    title: 'Начало налётов и мобилизация МПВО',
+                    short: 'С первых дней войны введена строгая светомаскировка. В ночь на 22 июля ПВО Москвы отразила первый массированный налёт.',
+                    details: 'К обороне неба подключились зенитчики, истребительная авиация, аэростаты заграждения и сотни тысяч бойцов МПВО — жителей, дежуривших на крышах с песком и щипцами для тушения зажигательных бомб.'
+                },
+                {
+                    date: 'Июль–Август 1941',
+                    title: 'Переход метро на режим бомбоубежища',
+                    short: '22 станции глубокого заложения стали главным подземным укрытием столицы, принимая до 250 тысяч человек за ночь.',
+                    details: 'Вечером движение поездов останавливалось, в тоннелях и на платформах укладывали настилы и раскладушки для женщин с детьми. Под землёй работали медпункты, буфеты и филиалы библиотек.'
+                },
+                {
+                    date: '19 октября 1941',
+                    title: 'Введение осадного положения',
+                    short: 'Государственный Комитет Обороны принял Постановление № 813 о введении с 20 октября осадного положения и комендантского часа.',
+                    details: 'После прорыва фронта под Вязьмой и массовой эвакуации решение ГКО позволило мгновенно восстановить порядок, мобилизовать транспорт и сосредоточить все ресурсы на обороне ближних подступов.'
+                },
+                {
+                    date: '6–7 ноября 1941',
+                    title: 'Заседание на «Маяковской» и Парад на Красной площади',
+                    short: '6 ноября под землёй прошло торжественное заседание Моссовета, а 7 ноября состоялся исторический военный парад.',
+                    details: 'Войска с Красной площади уходили прямо на передовую. Радиорепортаж о параде услышала вся страна и мир — это событие стало переломным в моральном духе защитников столицы.'
+                },
+                {
+                    date: 'Ноябрь 1941',
+                    title: 'Работа заводов и госпиталей в критический месяц',
+                    short: 'Оставшиеся цеха выпускали ППШ, снаряды и установки «Катюша», а более 120 эвакогоспиталей круглосуточно спасали раненых.',
+                    details: 'К станкам встали женщины и подростки 14–16 лет, работавшие по 12–14 часов. Свыше 100 тысяч москвичей сдали кровь для раненых бойцов Западного фронта.'
+                },
+                {
+                    date: 'Декабрь 1941 – Январь 1942',
+                    title: 'Контрнаступление 5 декабря и возвращение к жизни',
+                    short: 'Красная Армия отбросила врага на 100–250 км от Москвы. Город постепенно начал возвращаться к мирному ритму.',
+                    details: 'Угроза захвата столицы была окончательно снята. В начале 1942 года вновь открывались школы и театры, сократилось число воздушных тревог, но предприятия продолжали работать на Победу.'
+                }
+            ];
+
+            function renderChronology() {
+                const container = document.getElementById('timelineContainer');
+                container.innerHTML = CHRONOLOGY.map(function (item, idx) {
+                    return (
+                        '<article class="bg-museum-card border border-museum-border hover:border-museum-gold/55 rounded-2xl p-6 flex flex-col justify-between transition-all">' +
+                            '<div>' +
+                                '<div class="flex items-center justify-between gap-2 mb-3">' +
+                                    '<span class="font-mono text-xs text-museum-gold uppercase">' + item.date + '</span>' +
+                                    '<span class="font-mono text-xs text-museum-muted">0' + (idx + 1) + '</span>' +
+                                '</div>' +
+                                '<h3 class="font-serif text-2xl font-bold text-museum-text leading-snug mb-2.5">' + item.title + '</h3>' +
+                                '<p class="text-sm text-museum-muted leading-relaxed">' + item.short + '</p>' +
+                                '<div id="tlDetail_' + idx + '" class="hidden mt-4 pt-3 border-t border-museum-border text-xs sm:text-sm text-museum-text/90 leading-relaxed">' + item.details + '</div>' +
+                            '</div>' +
+                            '<button type="button" onclick="window.toggleTimeline(' + idx + ', this)" class="mt-5 text-left font-mono text-xs text-museum-gold hover:underline">Подробнее ↓</button>' +
+                        '</article>'
+                    );
+                }).join('');
+            }
+
+            window.toggleTimeline = function (idx, btn) {
+                const box = document.getElementById('tlDetail_' + idx);
+                const isHidden = box.classList.contains('hidden');
+                box.classList.toggle('hidden');
+                btn.textContent = isHidden ? 'Свернуть ↑' : 'Подробнее ↓';
+            };
+
+            // =========================================================================
+            // 4. ИНТЕРАКТИВНАЯ КАРТА МОСКВЫ (6 ТОЧЕК)
+            // =========================================================================
+            const LIGHTBOX_REGISTRY = {};
+
+            const MAP_OBJECTS = {
+                mayakovskaya: {
+                    id: 'map_mayakovskaya',
+                    num: '01',
+                    shortName: 'Маяковская',
+                    badge: 'Глубина 33 м • Подземное убежище',
+                    title: 'Станция метро «Маяковская»',
+                    src: 'media/map-mayakovskaya.jpg',
+                    hint: 'Добавьте архивное фото: укрытие москвичей на станции метро «Маяковская» (1941 г.)',
+                    desc: 'Одна из самых глубоких станций столицы. Ночью вмещала до 50 тысяч москвичей, а 6 ноября 1941 года на её платформе прошло торжественное заседание Моссовета.',
+                    facts: [
+                        'Работали медпункт, буфет и читальный зал',
+                        'В подземных медпунктах метро за время налётов родилось 217 детей'
+                    ]
+                },
+                zis: {
+                    id: 'map_zis',
+                    num: '02',
+                    shortName: 'Завод ЗИС',
+                    badge: 'Промышленный тыл • Автозаводская',
+                    title: 'Завод им. Сталина (ЗИС)',
+                    src: 'media/map-zis.jpg',
+                    hint: 'Добавьте архивное фото: рабочие в цеху завода ЗИС за выпуском ППШ или снарядов (1941 г.)',
+                    desc: 'Несмотря на эвакуацию части оборудования на Урал, оставшиеся цеха завода наладили массовый выпуск автоматов ППШ-41, мин, снарядов и ремонт фронтовых грузовиков.',
+                    facts: [
+                        'Смены длились по 12–14 часов без выходных',
+                        'Более половины рабочих составляли женщины и подростки'
+                    ]
+                },
+                kremlin: {
+                    id: 'map_kremlin',
+                    num: '03',
+                    shortName: 'Кремль',
+                    badge: 'Центр обороны • Красная площадь',
+                    title: 'Московский Кремль',
+                    src: 'media/map-kremlin.jpg',
+                    hint: 'Добавьте архивное фото: маскировка Кремля или военный парад 7 ноября 1941 года',
+                    desc: 'По проекту академика Б.М. Иофана стены и здания Кремля расписали под обычные жилые кварталы, а золотые купола и звёзды укрыли чехлами для защиты от вражеской авиации.',
+                    facts: [
+                        'Маскировка центра столицы выполнена за 45 дней',
+                        '7 ноября 1941 года на Красной площади прошёл парад 28 467 бойцов'
+                    ]
+                },
+                kompressor: {
+                    id: 'map_kompressor',
+                    num: '04',
+                    shortName: 'Компрессор',
+                    badge: 'Оборонное производство • Авиамоторная',
+                    title: 'Завод «Компрессор»',
+                    src: 'media/map-kompressor.jpg',
+                    hint: 'Добавьте архивное фото: сборка реактивных установок БМ-13 «Катюша» (1941 г.)',
+                    desc: 'Головное предприятие по производству пусковых установок реактивных миномётов БМ-13 («Катюша»). Собранные машины прямо из ворот цеха отправлялись на Западный фронт.',
+                    facts: [
+                        'Главный производитель пусковых установок БМ-13 в 1941 году',
+                        'Конструкторы и рабочие жили прямо на территории завода'
+                    ]
+                },
+                botkin: {
+                    id: 'map_botkin',
+                    num: '05',
+                    shortName: 'Боткинская',
+                    badge: 'Медицинский фронт • Беговая',
+                    title: 'Боткинская больница / эвакогоспиталь',
+                    src: 'media/map-botkin.jpg',
+                    hint: 'Добавьте архивное фото: врачи и медсёстры в московском эвакогоспитале (1941–1942 гг.)',
+                    desc: 'Один из крупнейших госпитальных центров столицы. Наряду с более чем 120 эвакогоспиталями, развёрнутыми в школах и вузах, больница принимала тяжелораненых прямо с фронта.',
+                    facts: [
+                        'Хирурги проводили операции даже во время воздушных тревог',
+                        'Более 70% раненых бойцов возвращались в строй'
+                    ]
+                },
+                kazansky: {
+                    id: 'map_kazansky',
+                    num: '06',
+                    shortName: 'Казанский вокзал',
+                    badge: 'Транспортный узел • Комсомольская пл.',
+                    title: 'Казанский вокзал / эвакуация',
+                    src: 'media/map-kazansky.jpg',
+                    hint: 'Добавьте архивное фото: отправка эшелонов эвакуации с московского вокзала (октябрь 1941 г.)',
+                    desc: 'Ключевые ворота эвакуации столицы на восток. Отсюда круглосуточно уходили составы с детьми, семьями, станками 498 заводов и коллекциями московских музеев.',
+                    facts: [
+                        'Эвакуировано более 2 000 000 жителей столицы',
+                        'Навстречу на фронт шли воинские эшелоны со всей страны'
+                    ]
+                }
+            };
+
+            Object.keys(MAP_OBJECTS).forEach(function (key) {
+                const obj = MAP_OBJECTS[key];
+                LIGHTBOX_REGISTRY[obj.id] = {
+                    inv: 'Карта Москвы • Точка ' + obj.num,
+                    title: obj.title,
+                    src: obj.src,
+                    desc: obj.desc
+                };
+            });
+
+            window.selectMapPoint = function (key) {
+                const obj = MAP_OBJECTS[key];
+                if (!obj) return;
+
+                const panel = document.getElementById('mapDetailPanel');
+                panel.innerHTML =
+                    '<div class="mb-4">' +
+                        createPhotoSlot({
+                            id: obj.id,
+                            src: obj.src,
+                            alt: obj.title,
+                            hint: obj.hint,
+                            heightClass: 'h-48 sm:h-52',
+                            enableZoom: true
+                        }) +
+                    '</div>' +
+                    '<div class="font-mono text-xs text-museum-gold uppercase mb-1">' + obj.badge + '</div>' +
+                    '<h3 class="font-serif text-2xl sm:text-3xl font-bold text-museum-text mb-2">' + obj.title + '</h3>' +
+                    '<p class="text-sm text-museum-muted leading-relaxed mb-4">' + obj.desc + '</p>' +
+                    '<div class="space-y-2">' +
+                        obj.facts.map(function (f) {
+                            return '<div class="flex items-start gap-2.5 text-xs text-museum-text bg-museum-bg px-3.5 py-2.5 rounded-xl border border-museum-border"><span class="w-1.5 h-1.5 rounded-full bg-museum-crimson mt-1 shrink-0"></span><span>' + f + '</span></div>';
+                        }).join('') +
+                    '</div>';
+
+                // Обновляем подсветку маркеров на SVG
+                document.querySelectorAll('.map-marker').forEach(function (marker) {
+                    const isCurrent = marker.getAttribute('data-id') === key;
+                    const core = marker.querySelector('.marker-core');
+                    const labelNum = marker.querySelector('text');
+                    if (isCurrent) {
+                        core.setAttribute('fill', '#b02a30');
+                        core.setAttribute('stroke', '#eceae4');
+                        core.setAttribute('r', '13');
+                        labelNum.setAttribute('fill', '#ffffff');
+                    } else {
+                        core.setAttribute('fill', '#14161c');
+                        core.setAttribute('stroke', '#c8a45d');
+                        core.setAttribute('r', '11');
+                        labelNum.setAttribute('fill', '#c8a45d');
+                    }
+                });
+
+                // Кнопки быстрого выбора
+                document.getElementById('mapQuickBtns').innerHTML = Object.keys(MAP_OBJECTS).map(function (k) {
+                    const active = k === key;
+                    return '<button type="button" onclick="window.selectMapPoint(\'' + k + '\')" class="px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors ' +
+                        (active
+                            ? 'bg-museum-crimson border-museum-crimson text-white'
+                            : 'bg-museum-bg border-museum-border text-museum-muted hover:text-museum-gold hover:border-museum-gold/50') +
+                        '">' + MAP_OBJECTS[k].num + '. ' + MAP_OBJECTS[k].shortName + '</button>';
+                }).join('');
+            };
+
+            document.querySelectorAll('.map-marker').forEach(function (m) {
+                m.addEventListener('click', function () {
+                    window.selectMapPoint(m.getAttribute('data-id'));
+                });
+            });
+
+            // =========================================================================
+            // 5. ТЕМАТИЧЕСКИЕ ЗАЛЫ ЭКСПОЗИЦИИ (4 ЗАЛА, 8 ЭКСПОНАТОВ)
+            // =========================================================================
+            const HALLS = {
+                metro: {
+                    title: 'Зал I. Метрополитен — подземный город',
+                    lead: 'Осенью 1941 года московское метро стало надёжным щитом для мирных жителей. В часы воздушных тревог под землёй укрывались сотни тысяч человек, а на глубине работали медпункты, библиотеки и штаб МПВО.',
+                    exhibits: [
+                        {
+                            id: 'ex_metro_shelter',
+                            inv: 'Инв. № КИП-41-01 • Июль–Декабрь 1941 г.',
+                            title: 'Ночное укрытие на платформе метрополитена',
+                            src: 'media/metro-shelter.jpg',
+                            hint: 'Добавьте архивное фото: москвичи с детьми на платформе метро во время воздушной тревоги (1941 г.)',
+                            desc: 'С 19:00 поезда останавливались у платформ, а на путях и мраморных полах устанавливали деревянные настилы и раскладушки. В первую очередь места отводились матерям с маленькими детьми и пожилым москвичам.'
+                        },
+                        {
+                            id: 'ex_metro_nov6',
+                            inv: 'Инв. № КИП-41-02 • 6 ноября 1941 г.',
+                            title: 'Торжественное заседание на станции «Маяковская»',
+                            src: 'media/metro-nov6.jpg',
+                            hint: 'Добавьте архивное фото: заседание Моссовета на платформе станции «Маяковская» 6 ноября 1941 г.',
+                            desc: 'В канун 24-й годовщины Октября станцию превратили в зал заседаний с трибуной, президиумом и рядами стульев. Прямая радиотрансляция доказала всему миру, что столица не сдаётся.'
+                        }
+                    ]
+                },
+                factories: {
+                    title: 'Зал II. Промышленность и «Всё для фронта»',
+                    lead: 'После эвакуации части предприятий вглубь страны оставшиеся московские заводы перешли на круглосуточный выпуск вооружения, боеприпасов и ремонт повреждённой на фронте техники.',
+                    exhibits: [
+                        {
+                            id: 'ex_factory_zis',
+                            inv: 'Инв. № КИП-41-03 • Осень 1941 г.',
+                            title: 'Выпуск вооружения в цехах автозавода ЗИС',
+                            src: 'media/factory-zis.jpg',
+                            hint: 'Добавьте архивное фото: сборка пистолетов-пулемётов ППШ-41 или обработка снарядов на ЗИС (1941 г.)',
+                            desc: 'В кратчайшие сроки московские машиностроители освоили массовый выпуск автоматов ППШ-41, миномётов и артиллерийских снарядов. На смену ушедшим на фронт мужчинам встали женщины и подростки.'
+                        },
+                        {
+                            id: 'ex_factory_katyusha',
+                            inv: 'Инв. № КИП-41-04 • Осень–Зима 1941 г.',
+                            title: 'Сборка установок БМ-13 «Катюша» на заводе «Компрессор»',
+                            src: 'media/factory-katyusha.jpg',
+                            hint: 'Добавьте архивное фото: цех сборки реактивных миномётов БМ-13 «Катюша» в Москве (1941 г.)',
+                            desc: 'Завод «Компрессор» стал главным производителем направляющих и пусковых установок для знаменитых гвардейских миномётов. Грозное оружие прямо из цехов уходило на рубежи обороны Москвы.'
+                        }
+                    ]
+                },
+                hospitals: {
+                    title: 'Зал III. Эвакуация и госпитали',
+                    lead: 'Две колоссальные задачи осени 1941 года — вывезти на восток людей, заводы и культурные ценности и одновременно развернуть в столице мощную госпитальную базу для раненых защитников.',
+                    exhibits: [
+                        {
+                            id: 'ex_hospital_1941',
+                            inv: 'Инв. № КИП-41-05 • 1941–1942 гг.',
+                            title: 'Эвакогоспитали и донорское движение столицы',
+                            src: 'media/hospital-1941.jpg',
+                            hint: 'Добавьте архивное фото: палата или операционная в московском эвакогоспитале (1941 г.)',
+                            desc: 'Свыше 120 эвакогоспиталей разместились в школах, институтах и клиниках Москвы. Благодаря самоотверженности врачей, медсестёр и более чем 100 тысяч москвичей-доноров в строй возвращались свыше 70% раненых.'
+                        },
+                        {
+                            id: 'ex_evacuation_train',
+                            inv: 'Инв. № КИП-41-06 • Октябрь 1941 г.',
+                            title: 'Эшелоны эвакуации на восток',
+                            src: 'media/evacuation-train.jpg',
+                            hint: 'Добавьте архивное фото: погрузка станков или отправка жителей в эвакуацию на вокзале (1941 г.)',
+                            desc: 'В рекордные сроки с московских вокзалов было вывезено 498 крупных предприятий, более 2 миллионов жителей, а также бесценные собрания Третьяковской галереи, Оружейной палаты и театров.'
+                        }
+                    ]
+                },
+                everyday: {
+                    title: 'Зал IV. Быт, карточки и маскировка',
+                    lead: 'Прифронтовая повседневность требовала железной дисциплины: светомаскировка, хлебные карточки, заготовка дров в 35-градусные морозы и круглосуточное спасение домов от пожаров.',
+                    exhibits: [
+                        {
+                            id: 'ex_kremlin_camo',
+                            inv: 'Инв. № КИП-41-07 • Лето–Осень 1941 г.',
+                            title: 'Маскировка Кремля и Красной площади',
+                            src: 'media/kremlin-camouflage.jpg',
+                            hint: 'Добавьте архивное фото: замаскированный Кремль или аэростаты заграждения в центре Москвы (1941 г.)',
+                            desc: 'По проекту архитектора Б.М. Иофана на стенах Кремля нарисовали окна и крыши жилых домов, Мавзолей укрыли декоративным особняком, а золотые купола покрыли матовой краской, чтобы дезориентировать лётчиков люфтваффе.'
+                        },
+                        {
+                            id: 'ex_mpvo_roof',
+                            inv: 'Инв. № КИП-41-08 • Осень 1941 г.',
+                            title: 'Дежурство бойцов МПВО на крышах домов',
+                            src: 'media/mpvo-roof.jpg',
+                            hint: 'Добавьте архивное фото: дежурные МПВО на крыше московского дома с щипцами и песком (1941 г.)',
+                            desc: 'Во время ночных налётов на крыши поднимались тысячи москвичей — студентов, женщин и школьников. С помощью железных щипцов и песка они обезвредили свыше 40 000 немецких зажигательных бомб.'
+                        }
+                    ]
+                }
+            };
+
+            Object.keys(HALLS).forEach(function (hallKey) {
+                HALLS[hallKey].exhibits.forEach(function (ex) {
+                    LIGHTBOX_REGISTRY[ex.id] = ex;
+                });
+            });
+
+            function renderHall(tabKey) {
+                const hall = HALLS[tabKey];
+                const box = document.getElementById('hallContent');
+                box.innerHTML =
+                    '<div class="mb-7">' +
+                        '<h3 class="font-serif text-2xl sm:text-3xl font-bold text-museum-text mb-2">' + hall.title + '</h3>' +
+                        '<p class="text-sm sm:text-base text-museum-muted max-w-3xl leading-relaxed">' + hall.lead + '</p>' +
+                    '</div>' +
+                    '<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">' +
+                        hall.exhibits.map(function (ex) {
+                            return (
+                                '<article class="bg-museum-bg border border-museum-border rounded-2xl p-4 sm:p-5 flex flex-col justify-between">' +
+                                    '<div>' +
+                                        '<div class="mb-4">' +
+                                            createPhotoSlot({
+                                                id: ex.id,
+                                                src: ex.src,
+                                                alt: ex.title,
+                                                hint: ex.hint,
+                                                heightClass: 'h-56 sm:h-64',
+                                                enableZoom: true
+                                            }) +
+                                        '</div>' +
+                                        '<div class="font-mono text-[11px] text-museum-gold mb-1.5">' + ex.inv + '</div>' +
+                                        '<h4 class="font-serif text-2xl font-bold text-museum-text mb-2 leading-snug">' + ex.title + '</h4>' +
+                                        '<p class="text-sm text-museum-muted leading-relaxed">' + ex.desc + '</p>' +
+                                    '</div>' +
+                                '</article>'
+                            );
+                        }).join('') +
+                    '</div>';
+            }
+
+            document.querySelectorAll('.hall-tab').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('.hall-tab').forEach(function (b) {
+                        b.classList.remove('bg-museum-crimson/15', 'border-museum-crimson', 'text-museum-text');
+                        b.classList.add('bg-museum-card', 'border-museum-border', 'text-museum-muted');
+                    });
+                    btn.classList.remove('bg-museum-card', 'border-museum-border', 'text-museum-muted');
+                    btn.classList.add('bg-museum-crimson/15', 'border-museum-crimson', 'text-museum-text');
+                    renderHall(btn.getAttribute('data-tab'));
+                });
+            });
+
+            // =========================================================================
+            // 6. ЦИФРОВОЙ АРХИВ ДОКУМЕНТОВ 1941–1942 гг.
+            // =========================================================================
+            const ARCHIVE_DOCS = {
+                gko813: {
+                    id: 'doc_gko813',
+                    date: '19 октября 1941 г.',
+                    cipher: 'РГАСПИ. Ф. 644. Оп. 1. Д. 12. Л. 155',
+                    title: 'Постановление ГКО № 813 о введении осадного положения',
+                    short: 'Официальный документ об установлении с 20 октября комендантского часа и усиленной охраны столицы.',
+                    src: 'media/doc-gko813.jpg',
+                    hint: 'Добавьте скан или фото газетной публикации Постановления ГКО № 813 (19.10.1941)',
+                    portalName: 'Росархив — «Победа. 1941–1945»',
+                    portalUrl: 'https://victory.rusarchives.ru/',
+                    fullText: '<p class="mb-3">«Сим объявляется, что оборона столицы на рубежах, отстоящих на 100–120 километров западнее Москвы, поручена командующему Западным фронтом генералу армии т. Жукову, а на начальника гарнизона г. Москвы генерал-лейтенанта т. Артемьева возложена оборона Москвы на её подступах.</p><p class="mb-3">В целях тылового обеспечения обороны Москвы и укрепления тыла войск, защищающих Москву, а также в целях пресечения подрывной деятельности шпионов, диверсантов и других агентов немецкого фашизма Государственный Комитет Обороны постановил:</p><p class="mb-3">1. Ввести с 20 октября 1941 г. в гор. Москве и прилегающих к городу районах осадное положение.</p><p>2. Воспретить всякое уличное движение как отдельных лиц, так и транспортов с 12 часов ночи до 5 часов утра, за исключением транспортов и лиц, имеющих специальные пропуска от коменданта г. Москвы...»</p>'
+                },
+                vechernyaya: {
+                    id: 'doc_vechernyaya',
+                    date: '7 ноября 1941 г.',
+                    cipher: 'НЭБ / ЦГА Москвы • Архив периодики 1941 г.',
+                    title: 'Газета от 7 ноября 1941 г.: доклад И. В. Сталина на заседании Моссовета',
+                    short: 'Первая полоса праздничного выпуска с докладом на торжественном заседании 6 ноября 1941 года и сводкой Совинформбюро.',
+                    src: 'media/doc-vechernyaya.jpg',
+                    hint: 'Добавьте скан первой полосы газеты «Вечерняя Москва» за ноябрь 1941 г.',
+                    portalName: 'Национальная электронная библиотека (НЭБ)',
+                    portalUrl: 'https://rusneb.ru/',
+                    fullText: '<p class="mb-3">Несмотря на близость линии фронта, московские газеты не пропустили ни одного выпуска осенью 1941 года. Номера расклеивались на уличных витринах и у входов в метро.</p><p class="mb-3">Выпуск от 7 ноября 1941 года открывался докладом на торжественном заседании Московского Совета, прошедшем 6 ноября на станции метро «Маяковская», и призывами к москвичам крепить оборону города и бесперебойно снабжать Красную Армию боеприпасами.</p><p>На внутренних полосах публиковались памятки по светомаскировке, расписание работы столовых и заметки о перевыполнении норм на московских заводах.</p>'
+                },
+                ration: {
+                    id: 'doc_ration',
+                    date: 'Зима 1941 г.',
+                    cipher: 'Главархив Москвы • Фонд быта и снабжения',
+                    title: 'Продовольственные карточки 1941 года',
+                    short: 'Карточки военного времени на мясо и сахар: нормы выдачи и отрезные талоны по числам месяца.',
+                    src: 'media/doc-ration-card.jpg',
+                    hint: 'Добавьте фото подлинной московской хлебной карточки 1941 года',
+                    portalName: 'Главархив Москвы — «Москва — с заботой об истории»',
+                    portalUrl: 'https://mos-archive.ru/',
+                    fullText: '<p class="mb-3">Карточная система на основные продукты питания была введена в Москве 18 июля 1941 года. Ежемесячно выдавались именные карточки с отрезными талонами на каждый день.</p><p class="mb-3">Суточная норма хлеба составляла: <strong>800 г</strong> — для рабочих оборонных и тяжёлых производств, <strong>600 г</strong> — для рабочих остальных отраслей, <strong>500 г</strong> — для служащих, <strong>400 г</strong> — для детей до 12 лет и иждивенцев.</p><p>Потеря продовольственной карточки была настоящей трагедией — дубликаты до конца месяца не выдавались.</p>'
+                },
+                mpvo: {
+                    id: 'doc_mpvo',
+                    date: 'Октябрь 1941 г.',
+                    cipher: 'ЦГА Москвы • Воспоминания участников МПВО',
+                    title: 'Воспоминания бойца МПВО о тушении «зажигалок»',
+                    short: 'Свидетельство очевидца о ночных дежурствах на крышах жилых домов во время авианалётов.',
+                    src: 'media/doc-mpvo-diary.jpg',
+                    hint: 'Добавьте фото рукописи, дневника или дежурных МПВО на крыше (1941 г.)',
+                    portalName: 'Центральный государственный архив г. Москвы',
+                    portalUrl: 'https://cgamos.ru/',
+                    fullText: '<p class="italic mb-3">«Как только выла сирена и в репродукторе учащённо стучал метроном, мы надевали брезентовые рукавицы, брали длинные железные щипцы и поднимались по пожарной лестнице на чердак и крышу.</p><p class="italic mb-3">Небо полосовали десятки прожекторов, грохотали зенитки. Зажигательные бомбы сыпались со свистом и вспыхивали ослепительным белым пламенем. Медлить было нельзя — через полминуты огонь прожигал железо и стропила.</p><p class="italic">Мы подбегали, хватали "зажигалку" щипцами за хвостовик и сбрасывали в бочку с водой или засыпали песком. За одну октябрьскую ночь наша группа спасла от пожара весь пятиэтажный дом.»</p>'
+                }
+            };
+
+            function renderArchive() {
+                const grid = document.getElementById('archiveGrid');
+                grid.innerHTML = Object.keys(ARCHIVE_DOCS).map(function (key) {
+                    const doc = ARCHIVE_DOCS[key];
+                    return (
+                        '<article class="bg-museum-card border border-museum-border hover:border-museum-gold/65 rounded-2xl overflow-hidden flex flex-col justify-between transition-all">' +
+                            '<div class="p-3.5 border-b border-museum-border">' +
+                                createPhotoSlot({
+                                    id: doc.id,
+                                    src: doc.src,
+                                    alt: doc.title,
+                                    hint: doc.hint,
+                                    heightClass: 'h-44',
+                                    enableZoom: false
+                                }) +
+                            '</div>' +
+                            '<div class="p-5 flex-1 flex flex-col justify-between">' +
+                                '<div>' +
+                                    '<div class="font-mono text-[11px] text-museum-gold uppercase mb-1">' + doc.date + '</div>' +
+                                    '<h3 class="font-serif text-xl font-bold text-museum-text leading-snug mb-2">' + doc.title + '</h3>' +
+                                    '<p class="text-xs text-museum-muted leading-relaxed">' + doc.short + '</p>' +
+                                '</div>' +
+                                '<div class="mt-4 pt-3 border-t border-museum-border flex items-center justify-between gap-2">' +
+                                    '<button type="button" onclick="window.openArchiveModal(\'' + key + '\')" class="font-mono text-xs text-museum-gold hover:underline">Читать документ →</button>' +
+                                    '<a href="' + doc.portalUrl + '" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] text-museum-muted hover:text-museum-gold" title="' + doc.portalName + '">Архив ↗</a>' +
+                                '</div>' +
+                            '</div>' +
+                        '</article>'
+                    );
+                }).join('');
+            }
+
+            window.openArchiveModal = function (key) {
+                const doc = ARCHIVE_DOCS[key];
+                if (!doc) return;
+                const modal = document.getElementById('archiveModal');
+                document.getElementById('archiveModalBody').innerHTML =
+                    '<div class="font-mono text-xs text-museum-gold uppercase mb-1">' + doc.cipher + '</div>' +
+                    '<div class="font-mono text-xs text-museum-crimson font-semibold mb-3">' + doc.date + '</div>' +
+                    '<h3 class="font-serif text-2xl sm:text-3xl font-bold text-museum-text mb-5">' + doc.title + '</h3>' +
+                    '<div class="mb-6">' +
+                        createPhotoSlot({
+                            id: doc.id + '_modal',
+                            src: doc.src,
+                            alt: doc.title,
+                            hint: doc.hint,
+                            heightClass: 'h-56 sm:h-64',
+                            enableZoom: false
+                        }) +
+                    '</div>' +
+                    '<div class="p-5 sm:p-6 rounded-xl bg-museum-bg border border-museum-border text-sm sm:text-base text-museum-text/95 leading-relaxed mb-5">' + doc.fullText + '</div>' +
+                    '<div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-museum-border text-xs font-mono">' +
+                        '<span class="text-museum-muted">Источник: ' + doc.portalName + '</span>' +
+                        '<a href="' + doc.portalUrl + '" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-museum-crimson hover:bg-museum-crimsonDark text-white transition-colors">Открыть архивный портал ↗</a>' +
+                    '</div>';
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            };
+
+            window.closeArchiveModal = function () {
+                const modal = document.getElementById('archiveModal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            };
+
+            // =========================================================================
+            // 7. LIGHTBOX ДЛЯ УВЕЛИЧЕНИЯ ЗАГРУЖЕННЫХ ФОТО ЭКСПОНАТОВ
+            // =========================================================================
+            window.openLightboxById = function (id) {
+                const item = LIGHTBOX_REGISTRY[id];
+                if (!item) return;
+                const modal = document.getElementById('lightboxModal');
+                document.getElementById('lightboxBody').innerHTML =
+                    '<div class="rounded-xl overflow-hidden bg-museum-bg border border-museum-border mb-5">' +
+                        '<img src="' + item.src + '" alt="' + item.title + '" class="w-full max-h-[60vh] object-contain mx-auto">' +
+                    '</div>' +
+                    '<div class="font-mono text-xs text-museum-gold uppercase mb-1">' + item.inv + '</div>' +
+                    '<h3 class="font-serif text-2xl sm:text-3xl font-bold text-museum-text mb-2">' + item.title + '</h3>' +
+                    '<p class="text-sm sm:text-base text-museum-muted leading-relaxed">' + item.desc + '</p>';
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            };
+
+            window.closeLightbox = function () {
+                const modal = document.getElementById('lightboxModal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            };
+
+            // =========================================================================
+            // 8. WEB AUDIO API: МЕТРОНОМ ВОЗДУШНОЙ ТРЕВОГИ (50 / 150 УД/МИН)
+            // =========================================================================
+            let audioCtx = null;
+            let metroTimer = null;
+            let metroRunning = false;
+            let metroMode = 'slow'; // 'slow' = 50 bpm, 'fast' = 150 bpm
+
+            function playMetronomeClick(isFast) {
+                try {
+                    if (!audioCtx) return;
+                    const now = audioCtx.currentTime;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(isFast ? 960 : 720, now);
+                    osc.frequency.exponentialRampToValueAtTime(160, now + 0.045);
+
+                    gain.gain.setValueAtTime(0.42, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.06);
+                } catch (err) {
+                    console.error('Ошибка генерации звука метронома:', err);
+                }
+            }
+
+            function startMetronomeLoop() {
+                if (metroTimer) clearInterval(metroTimer);
+                const isFast = metroMode === 'fast';
+                const bpm = isFast ? 150 : 50;
+                playMetronomeClick(isFast);
+                metroTimer = setInterval(function () {
+                    playMetronomeClick(isFast);
+                }, (60 / bpm) * 1000);
+            }
+
+            window.setMetronomeMode = function (mode) {
+                metroMode = mode;
+                const slowBtn = document.getElementById('modeSlowBtn');
+                const fastBtn = document.getElementById('modeFastBtn');
+
+                if (mode === 'slow') {
+                    slowBtn.className = 'px-3.5 py-2 rounded-lg text-xs font-mono transition-all bg-museum-card text-museum-gold border border-museum-gold/40';
+                    fastBtn.className = 'px-3.5 py-2 rounded-lg text-xs font-mono transition-all text-museum-muted hover:text-museum-text';
+                } else {
+                    fastBtn.className = 'px-3.5 py-2 rounded-lg text-xs font-mono transition-all bg-museum-crimson/20 text-museum-text border border-museum-crimson';
+                    slowBtn.className = 'px-3.5 py-2 rounded-lg text-xs font-mono transition-all text-museum-muted hover:text-museum-text';
+                }
+
+                if (metroRunning) {
+                    startMetronomeLoop();
+                }
+            };
+
+            window.toggleMetronome = function () {
+                const btn = document.getElementById('metroToggleBtn');
+                const eq = document.getElementById('eqVisualizer');
+
+                if (metroRunning) {
+                    if (metroTimer) clearInterval(metroTimer);
+                    metroTimer = null;
+                    metroRunning = false;
+                    btn.textContent = '▶ Включить';
+                    eq.classList.add('eq-paused');
+                    return;
+                }
+
+                try {
+                    if (!audioCtx) {
+                        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                        audioCtx = new AudioContextClass();
+                    }
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+                    metroRunning = true;
+                    btn.textContent = '■ Остановить';
+                    eq.classList.remove('eq-paused');
+                    startMetronomeLoop();
+                } catch (err) {
+                    console.error('Web Audio API недоступен:', err);
+                }
+            };
+
+
+            // =========================================================================
+            // 9. ИНТЕРАКТИВНЫЙ КВИЗ (5 ВОПРОСОВ)
+            // =========================================================================
+            const QUIZ_QUESTIONS = [
+                {
+                    q: 'Когда Государственный Комитет Обороны принял Постановление № 813 о введении в Москве осадного положения?',
+                    options: ['22 июля 1941 года', '19 октября 1941 года', '7 ноября 1941 года', '5 декабря 1941 года'],
+                    correct: 1,
+                    exp: 'Постановление ГКО № 813 было подписано 19 октября 1941 года и вступило в силу с 20 октября.'
+                },
+                {
+                    q: 'На какой станции московского метро прошло торжественное заседание Моссовета 6 ноября 1941 года?',
+                    options: ['«Комсомольская»', '«Маяковская»', '«Сокольники»', '«Площадь Революции»'],
+                    correct: 1,
+                    exp: 'Заседание состоялось на платформе станции «Маяковская» на глубине 33 метров.'
+                },
+                {
+                    q: 'Какой московский завод был главным производителем пусковых установок БМ-13 «Катюша» в 1941 году?',
+                    options: ['Завод «Компрессор»', 'Завод «Калибр»', 'Фабрика «Красный Октябрь»', 'Комбинат «Трёхгорная мануфактура»'],
+                    correct: 0,
+                    exp: 'Завод «Компрессор» изготавливал направляющие и собирал боевые установки БМ-13 прямо для Западного фронта.'
+                },
+                {
+                    q: 'Под руководством какого архитектора проводилась маскировка Московского Кремля в 1941 году?',
+                    options: ['Алексея Щусева', 'Ивана Жолтовского', 'Бориса Иофана', 'Константина Мельникова'],
+                    correct: 2,
+                    exp: 'Академик Борис Иофан разработал проект маскировки Кремля и Красной площади под обычные жилые кварталы.'
+                },
+                {
+                    q: 'Что означал учащённый стук метронома (150 ударов в минуту) в московских репродукторах?',
+                    options: ['Начало комендантского часа', 'Отбой тревоги', 'Предупреждение о воздушной тревоге', 'Начало выпуска сводки Совинформбюро'],
+                    correct: 2,
+                    exp: 'Быстрый ритм метронома предупреждал москвичей о воздушной тревоге, а спокойный (50 ударов/мин) — о том, что небо чистое.'
+                }
+            ];
+
+            let currentQ = 0;
+            let quizScore = 0;
+            let isAnswered = false;
+
+            function renderQuiz() {
+                const container = document.getElementById('quizContainer');
+                if (currentQ >= QUIZ_QUESTIONS.length) {
+                    let rank = 'Посетитель музея';
+                    if (quizScore === 5) rank = 'Хранитель истории Москвы';
+                    else if (quizScore >= 3) rank = 'Знаток прифронтовой столицы';
+
+                    container.innerHTML =
+                        '<div class="text-center py-4">' +
+                            '<div class="w-16 h-16 mx-auto rounded-full bg-museum-gold/15 border-2 border-museum-gold flex items-center justify-center font-serif text-2xl font-bold text-museum-gold mb-4">' + quizScore + '/5</div>' +
+                            '<div class="font-mono text-xs uppercase text-museum-gold mb-1">Итоговый результат</div>' +
+                            '<h3 class="font-serif text-3xl font-bold text-museum-text mb-2">' + rank + '</h3>' +
+                            '<p class="text-sm text-museum-muted max-w-md mx-auto mb-6">Вы завершили интерактивную проверку знаний по экспозиции цифрового музея «Москва прифронтовая».</p>' +
+                            '<button type="button" onclick="window.restartQuiz()" class="px-6 py-3 rounded-xl bg-museum-crimson hover:bg-museum-crimsonDark text-white font-semibold text-sm transition-colors">Пройти квиз ещё раз</button>' +
+                        '</div>';
+                    return;
+                }
+
+                const q = QUIZ_QUESTIONS[currentQ];
+                isAnswered = false;
+                container.innerHTML =
+                    '<div class="flex items-center justify-between text-xs font-mono text-museum-muted mb-3">' +
+                        '<span>ВОПРОС ' + (currentQ + 1) + ' ИЗ ' + QUIZ_QUESTIONS.length + '</span>' +
+                        '<span class="text-museum-gold">БАЛЛЫ: ' + quizScore + '</span>' +
+                    '</div>' +
+                    '<div class="w-full h-1.5 bg-museum-bg rounded-full overflow-hidden mb-6">' +
+                        '<div class="h-full bg-museum-gold transition-all" style="width:' + Math.round((currentQ / QUIZ_QUESTIONS.length) * 100) + '%"></div>' +
+                    '</div>' +
+                    '<h3 class="font-serif text-2xl font-bold text-museum-text mb-5 leading-snug">' + q.q + '</h3>' +
+                    '<div class="space-y-3">' +
+                        q.options.map(function (opt, idx) {
+                            return '<button type="button" onclick="window.answerQuiz(' + idx + ')" class="quiz-opt w-full text-left p-4 rounded-xl bg-museum-bg hover:bg-museum-cardHover border border-museum-border text-sm sm:text-base text-museum-text transition-all"><span class="font-mono text-xs text-museum-gold mr-3">0' + (idx + 1) + '.</span>' + opt + '</button>';
+                        }).join('') +
+                    '</div>' +
+                    '<div id="quizFeedback" class="hidden mt-5 p-4 rounded-xl border text-sm"></div>' +
+                    '<div id="quizNextWrap" class="hidden mt-5 text-right">' +
+                        '<button type="button" onclick="window.nextQuiz()" class="px-6 py-2.5 rounded-xl bg-museum-gold text-museum-bg font-semibold text-sm hover:opacity-90 transition-opacity">' +
+                            (currentQ === QUIZ_QUESTIONS.length - 1 ? 'Показать результат →' : 'Следующий вопрос →') +
+                        '</button>' +
+                    '</div>';
+            }
+
+            window.answerQuiz = function (idx) {
+                if (isAnswered) return;
+                isAnswered = true;
+                const q = QUIZ_QUESTIONS[currentQ];
+                const buttons = document.querySelectorAll('.quiz-opt');
+                buttons.forEach(function (btn, i) {
+                    btn.disabled = true;
+                    if (i === q.correct) btn.classList.add('border-emerald-500', 'bg-emerald-950/35');
+                    else if (i === idx && i !== q.correct) btn.classList.add('border-museum-crimson', 'bg-museum-crimson/20');
+                });
+
+                const fb = document.getElementById('quizFeedback');
+                if (idx === q.correct) {
+                    quizScore++;
+                    fb.className = 'mt-5 p-4 rounded-xl border border-emerald-600/60 bg-emerald-950/30 text-sm text-emerald-200';
+                    fb.innerHTML = '<strong>Верно!</strong> ' + q.exp;
+                } else {
+                    fb.className = 'mt-5 p-4 rounded-xl border border-museum-crimson bg-museum-crimson/15 text-sm text-museum-text';
+                    fb.innerHTML = '<strong>Неверно.</strong> ' + q.exp;
+                }
+                document.getElementById('quizNextWrap').classList.remove('hidden');
+            };
+
+            window.nextQuiz = function () { currentQ++; renderQuiz(); };
+            window.restartQuiz = function () { currentQ = 0; quizScore = 0; renderQuiz(); };
+
+            // =========================================================================
+            // 10. МОБИЛЬНОЕ МЕНЮ, ПРОГРЕСС ЧТЕНИЯ И ЗАКРЫТИЕ МОДАЛЬНЫХ ОКОН
+            // =========================================================================
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenuBtn.addEventListener('click', function () {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach(function (link) {
+                link.addEventListener('click', function () { mobileMenu.classList.add('hidden'); });
+            });
+
+            window.addEventListener('scroll', function () {
+                const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+                document.getElementById('readingProgress').style.width = pct + '%';
+
+                const sectionIds = ['chronology', 'map', 'halls', 'archive', 'multimedia', 'quiz', 'sources'];
+                let activeId = '';
+                sectionIds.forEach(function (id) {
+                    const sec = document.getElementById(id);
+                    if (sec && window.scrollY >= sec.offsetTop - 150) activeId = id;
+                });
+                document.querySelectorAll('.nav-link').forEach(function (link) {
+                    link.classList.toggle('active', link.getAttribute('href') === '#' + activeId);
+                });
+            });
+
+            document.getElementById('lightboxModal').addEventListener('click', function (e) {
+                if (e.target === this) window.closeLightbox();
+            });
+            document.getElementById('archiveModal').addEventListener('click', function (e) {
+                if (e.target === this) window.closeArchiveModal();
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    window.closeLightbox();
+                    window.closeArchiveModal();
+                }
+            });
+
+            // Инициализация всех модулей
+            document.addEventListener('DOMContentLoaded', function () {
+                animateStats();
+                renderChronology();
+                window.selectMapPoint('mayakovskaya');
+                renderHall('metro');
+                renderArchive();
+                renderQuiz();
+            });
+        })();
+    </script>
+</body>
+</html>
